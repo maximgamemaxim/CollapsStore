@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollapsStore | Приложение</title>
+    <style>
+        /* Стили такие же как в предыдущей версии */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1a0b0b;
+            color: #f0e6e6;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #2a1111;
+            padding: 1rem 0;
+            border-bottom: 3px solid #8b1e1e;
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #d32f2f;
+            text-shadow: 0 0 10px rgba(211, 47, 47, 0.5);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #ff6b6b;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #f0e6e6;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        nav a:hover {
+            color: #d32f2f;
+            background-color: rgba(211, 47, 47, 0.1);
+        }
+
+        .app-page {
+            background-color: #2a1111;
+            border-radius: 20px;
+            border: 1px solid #4a1e1e;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .app-header {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .app-icon-large {
+            width: 150px;
+            height: 150px;
+            background-color: #3d1a1a;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #8b1e1e;
+        }
+
+        .app-icon-large img {
+            max-width: 120px;
+            max-height: 120px;
+            border-radius: 20px;
+        }
+
+        .app-title-section {
+            flex: 1;
+        }
+
+        .app-title-section h1 {
+            color: #d32f2f;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .app-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            background-color: #1a0b0b;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meta-label {
+            color: #b35e5e;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .meta-value {
+            color: #d32f2f;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .app-actions {
+            display: flex;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 30px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #8b1e1e;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #b32d2d;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 30, 30, 0.4);
+        }
+
+        .btn-primary:disabled {
+            background-color: #4a1e1e;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            opacity: 0.6;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #d32f2f;
+            border: 2px solid #8b1e1e;
+        }
+
+        .btn-secondary:hover {
+            background-color: #8b1e1e;
+            color: white;
+        }
+
+        .app-price-large {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #d32f2f;
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .app-price-large.free {
+            color: #4CAF50;
+        }
+
+        .app-description-full {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #4a1e1e;
+        }
+
+        .app-description-full h2 {
+            color: #d32f2f;
+            margin-bottom: 20px;
+        }
+
+        .app-description-full p {
+            color: #c7b5b5;
+            line-height: 1.8;
+        }
+
+        .not-found {
+            text-align: center;
+            padding: 100px 20px;
+            color: #b35e5e;
+        }
+
+        .not-found h2 {
+            color: #d32f2f;
+            margin-bottom: 20px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #b35e5e;
+            font-size: 1.2rem;
+        }
+
+        .download-note {
+            color: #b35e5e;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        footer {
+            background-color: #2a1111;
+            border-top: 3px solid #8b1e1e;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            color: #d32f2f;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #b35e5e;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #d32f2f;
+        }
+
+        .footer-section .telegram-link {
+            display: inline-block;
+            background-color: #2a5885;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .footer-section .telegram-link:hover {
+            background-color: #3e7ab3;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #b35e5e;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #4a1e1e;
+        }
+    </style>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">Collaps<span>Store</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="legal.html">Политика</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="app-content">
+            <div class="loading">Загрузка приложения...</div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>CollapsStore</h4>
+                    <p>Ваш надежный магазин приложений в темно-красных тонах. Безопасно, удобно, стильно.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="legal.html">Политика конфиденциальности</a></li>
+                        <li><a href="legal.html">Пользовательское соглашение</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Выложить своё приложение</h4>
+                    <p>Что-бы выложить приложение, вступите в нашу группу:</p>
+                    <a href="https://t.me/CollapsStore" class="telegram-link" target="_blank">📱 Telegram: @CollapsStore</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 CollapsStore. Все права защищены. Темно-красная тема — наша любовь к стилю.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Firebase конфигурация
+        const firebaseConfig = {
+            apiKey: "AIzaSyAnrGK3j008vKBjKNAjpnrer5JYgPAFUpU",
+            authDomain: "zoro-game-store-clone.firebaseapp.com",
+            databaseURL: "https://zoro-game-store-clone-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "zoro-game-store-clone",
+            storageBucket: "zoro-game-store-clone.firebasestorage.app",
+            messagingSenderId: "212418818974",
+            appId: "1:212418818974:web:45272c0c7ef6a252581c8f",
+            measurementId: "G-KYGMX73YC2"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Получаем ID из URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const appId = urlParams.get('id');
+
+        // Функция для отображения приложения
+        function displayApp(app) {
+            const container = document.getElementById('app-content');
+            
+            if (!app) {
+                container.innerHTML = `
+                    <div class="not-found">
+                        <h2>😕 Приложение не найдено</h2>
+                        <p>Приложение с ID ${appId} не существует или было удалено.</p>
+                        <a href="index.html" class="btn btn-primary" style="margin-top: 20px;">Вернуться на главную</a>
+                    </div>
+                `;
+                return;
+            }
+
+            const priceDisplay = app.price > 0 ? `${app.price} ₽` : 'Бесплатно';
+            const priceClass = app.price > 0 ? '' : 'free';
+            const buttonText = app.price > 0 ? 'Приобрести' : 'Скачать';
+            
+            // Проверяем наличие downloadUrl
+            const hasDownloadUrl = app.downloadUrl && app.downloadUrl.trim() !== '';
+
+            container.innerHTML = `
+                <div class="app-page">
+                    <div class="app-header">
+                        <div class="app-icon-large">
+                            <img src="${app.icon}" alt="${app.name}" onerror="this.src='https://img.icons8.com/ios7/1200/dots-loading--v2.jpg'">
+                        </div>
+                        <div class="app-title-section">
+                            <h1>${app.name}</h1>
+                            <div class="app-meta-grid">
+                                <div class="meta-item">
+                                    <span class="meta-label">ID игры</span>
+                                    <span class="meta-value">${app.id}</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Версия</span>
+                                    <span class="meta-value">${app.version || '1.0.0'}</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Вес</span>
+                                    <span class="meta-value">${app.size}</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Платформа</span>
+                                    <span class="meta-value">${app.platform}</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Автор</span>
+                                    <span class="meta-value">${app.author}</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Загрузок</span>
+                                    <span class="meta-value">${app.downloads || 0}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="app-price-large ${priceClass}">
+                            ${priceDisplay}
+                        </div>
+                    </div>
+
+                    <div class="app-actions">
+                        <button class="btn btn-primary" onclick="handleDownload('${app.id}')" ${!hasDownloadUrl && app.price === 0 ? 'disabled' : ''}>
+                            ${buttonText}
+                        </button>
+                        <button class="btn btn-secondary" onclick="shareApp()">Поделиться</button>
+                    </div>
+                    
+                    ${!hasDownloadUrl && app.price === 0 ? '<div class="download-note">⚠️ Ссылка для скачивания временно недоступна</div>' : ''}
+
+                    <div class="app-description-full">
+                        <h2>Описание</h2>
+                        <p>${app.description}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Функция скачивания/покупки с редиректом на downloadUrl
+        window.handleDownload = function(appId) {
+            database.ref('apps/' + appId).once('value', (snapshot) => {
+                const app = snapshot.val();
+                if (app) {
+                    if (app.price > 0) {
+                        alert(`Покупка "${app.name}" за ${app.price} ₽\nЭто демо-версия, в реальном приложении здесь была бы интеграция с платежной системой.`);
+                        
+                        if (app.downloadUrl && app.downloadUrl.trim() !== '') {
+                            const newDownloads = (app.downloads || 0) + 1;
+                            database.ref('apps/' + appId).update({
+                                downloads: newDownloads
+                            }).then(() => {
+                                window.location.href = app.downloadUrl;
+                            });
+                        }
+                    } else {
+                        if (app.downloadUrl && app.downloadUrl.trim() !== '') {
+                            const newDownloads = (app.downloads || 0) + 1;
+                            database.ref('apps/' + appId).update({
+                                downloads: newDownloads
+                            }).then(() => {
+                                window.location.href = app.downloadUrl;
+                            });
+                        } else {
+                            alert('Ссылка для скачивания отсутствует. Обратитесь к разработчику.');
+                        }
+                    }
+                }
+            });
+        };
+
+        // Функция поделиться
+        window.shareApp = function() {
+            const url = window.location.href;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('Ссылка на приложение скопирована в буфер обмена!');
+            }).catch(() => {
+                alert('Ссылка: ' + url);
+            });
+        };
+
+        // Загрузка приложения из Firebase
+        function loadApp() {
+            if (!appId) {
+                displayApp(null);
+                return;
+            }
+
+            database.ref('apps/' + appId).on('value', (snapshot) => {
+                const app = snapshot.val();
+                if (app) {
+                    displayApp({
+                        id: appId,
+                        ...app
+                    });
+                } else {
+                    displayApp(null);
+                }
+            });
+        }
+
+        // Загружаем приложение
+        loadApp();
+    </script>
+</body>
+</html>

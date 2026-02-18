@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollapsStore | Главная</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1a0b0b;
+            color: #f0e6e6;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: #2a1111;
+            padding: 1rem 0;
+            border-bottom: 3px solid #8b1e1e;
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #d32f2f;
+            text-shadow: 0 0 10px rgba(211, 47, 47, 0.5);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #ff6b6b;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #f0e6e6;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        nav a:hover {
+            color: #d32f2f;
+            background-color: rgba(211, 47, 47, 0.1);
+        }
+
+        nav a.active {
+            background-color: #8b1e1e;
+            color: white;
+        }
+
+        /* Search Section */
+        .search-section {
+            background-color: #2a1111;
+            border-radius: 50px;
+            border: 2px solid #4a1e1e;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+            transition: border-color 0.3s;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-section:focus-within {
+            border-color: #d32f2f;
+            box-shadow: 0 0 15px rgba(211, 47, 47, 0.3);
+        }
+
+        .search-icon {
+            padding: 0 15px;
+            color: #b35e5e;
+            font-size: 1.2rem;
+        }
+
+        .search-input {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 15px 0;
+            color: #f0e6e6;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #4a1e1e;
+            font-style: italic;
+        }
+
+        .search-clear {
+            background: none;
+            border: none;
+            color: #b35e5e;
+            padding: 0 15px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: none;
+        }
+
+        .search-clear:hover {
+            color: #d32f2f;
+        }
+
+        .search-stats {
+            text-align: center;
+            color: #b35e5e;
+            margin: 10px 0 20px;
+            font-size: 0.95rem;
+        }
+
+        .search-highlight {
+            color: #d32f2f;
+            font-weight: bold;
+        }
+
+        /* Sections */
+        .section-title {
+            color: #d32f2f;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            border-left: 5px solid #8b1e1e;
+            padding-left: 15px;
+        }
+
+        .section-title .search-results-title {
+            color: #ff6b6b;
+            font-size: 1.2rem;
+            margin-left: 15px;
+        }
+
+        .news-grid, .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .news-card {
+            background-color: #2a1111;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #4a1e1e;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(139, 30, 30, 0.3);
+            border-color: #d32f2f;
+        }
+
+        .news-image {
+            height: 200px;
+            background-color: #3d1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8b1e1e;
+            font-size: 3rem;
+            border-bottom: 2px solid #8b1e1e;
+        }
+
+        .news-content {
+            padding: 20px;
+        }
+
+        .news-content h3 {
+            color: #d32f2f;
+            margin-bottom: 10px;
+        }
+
+        .news-date {
+            color: #b35e5e;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .app-card {
+            background-color: #2a1111;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #4a1e1e;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(139, 30, 30, 0.3);
+            border-color: #d32f2f;
+        }
+
+        .app-icon {
+            height: 150px;
+            background-color: #3d1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app-icon img {
+            max-width: 100px;
+            max-height: 100px;
+            border-radius: 20px;
+        }
+
+        .app-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-info h3 {
+            color: #d32f2f;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .app-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 15px 0;
+            color: #b35e5e;
+            font-size: 0.9rem;
+        }
+
+        .app-meta span {
+            background-color: #3d1a1a;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        .app-description {
+            color: #c7b5b5;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .app-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .app-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+
+        .app-price.free {
+            color: #4CAF50;
+        }
+
+        .app-link {
+            background-color: #8b1e1e;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .app-link:hover {
+            background-color: #b32d2d;
+        }
+
+        /* Top day badge */
+        .top-badge {
+            background-color: #d32f2f;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        /* Search match badge */
+        .search-match {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #d32f2f;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            opacity: 0.9;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #b35e5e;
+            font-size: 1.2rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 50px;
+            color: #b35e5e;
+            font-size: 1.2rem;
+            grid-column: 1 / -1;
+        }
+
+        .no-results span {
+            color: #d32f2f;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2a1111;
+            border-top: 3px solid #8b1e1e;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            color: #d32f2f;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #b35e5e;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #d32f2f;
+        }
+
+        .footer-section .telegram-link {
+            display: inline-block;
+            background-color: #2a5885;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .footer-section .telegram-link:hover {
+            background-color: #3e7ab3;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #b35e5e;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #4a1e1e;
+        }
+    </style>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">Collaps<span>Store</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Главная</a></li>
+                    <li><a href="legal.html">Политика</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Поиск -->
+        <div class="search-section">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="searchInput" placeholder="Поиск приложений по названию, автору или описанию..." autocomplete="off">
+            <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
+        </div>
+        <div class="search-stats" id="searchStats"></div>
+
+        <!-- Новости из Firebase (скрываются при поиске) -->
+        <section id="newsSection">
+            <h2 class="section-title">Последние новости</h2>
+            <div class="news-grid" id="news-container">
+                <div class="loading">Загрузка новостей...</div>
+            </div>
+        </section>
+
+        <!-- Результаты поиска -->
+        <section id="searchResultsSection" style="display: none;">
+            <h2 class="section-title">
+                Результаты поиска
+                <span class="search-results-title" id="searchQueryDisplay"></span>
+            </h2>
+            <div class="apps-grid" id="search-results"></div>
+        </section>
+
+        <!-- Топ дня (скрывается при поиске) -->
+        <section id="topAppsSection">
+            <h2 class="section-title">Топ дня</h2>
+            <div class="apps-grid" id="top-apps">
+                <div class="loading">Загрузка...</div>
+            </div>
+        </section>
+
+        <!-- Новые игры (скрывается при поиске) -->
+        <section id="newAppsSection">
+            <h2 class="section-title">Новые игры</h2>
+            <div class="apps-grid" id="new-apps">
+                <div class="loading">Загрузка...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>CollapsStore</h4>
+                    <p>Ваш надежный магазин приложений в темно-красных тонах. Безопасно, удобно, стильно.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="legal.html">Политика конфиденциальности</a></li>
+                        <li><a href="legal.html">Пользовательское соглашение</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Выложить своё приложение</h4>
+                    <p>Что-бы выложить приложение, вступите в нашу группу:</p>
+                    <a href="https://t.me/CollapsStore" class="telegram-link" target="_blank">📱 Telegram: @CollapsStore</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 CollapsStore. Все права защищены. Темно-красная тема — наша любовь к стилю.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Firebase конфигурация
+        const firebaseConfig = {
+            apiKey: "AIzaSyAnrGK3j008vKBjKNAjpnrer5JYgPAFUpU",
+            authDomain: "zoro-game-store-clone.firebaseapp.com",
+            databaseURL: "https://zoro-game-store-clone-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "zoro-game-store-clone",
+            storageBucket: "zoro-game-store-clone.firebasestorage.app",
+            messagingSenderId: "212418818974",
+            appId: "1:212418818974:web:45272c0c7ef6a252581c8f",
+            measurementId: "G-KYGMX73YC2"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Переменные для поиска
+        let allApps = [];
+        let searchTimeout;
+
+        // Функция для создания карточки новости
+        function createNewsCard(news) {
+            const newsCard = document.createElement('div');
+            newsCard.className = 'news-card';
+            
+            newsCard.innerHTML = `
+                <div class="news-image">${news.emoji || '📰'}</div>
+                <div class="news-content">
+                    <h3>${news.title}</h3>
+                    <div class="news-date">${news.date}</div>
+                    <p>${news.content}</p>
+                </div>
+            `;
+            
+            return newsCard;
+        }
+
+        // Функция для создания карточки приложения
+        function createAppCard(app, highlightQuery = '') {
+            const appCard = document.createElement('div');
+            appCard.className = 'app-card';
+            
+            const priceDisplay = app.price > 0 ? `${app.price} ₽` : 'Бесплатно';
+            const priceClass = app.price > 0 ? '' : 'free';
+            
+            let nameHTML = app.name;
+            let authorHTML = app.author;
+            let descriptionHTML = app.description.substring(0, 100) + (app.description.length > 100 ? '...' : '');
+            
+            // Подсветка совпадений при поиске
+            if (highlightQuery) {
+                const regex = new RegExp(`(${highlightQuery})`, 'gi');
+                nameHTML = app.name.replace(regex, '<span style="background-color: #8b1e1e; color: white; padding: 2px 4px; border-radius: 4px;">$1</span>');
+                authorHTML = app.author.replace(regex, '<span style="background-color: #8b1e1e; color: white; padding: 2px 4px; border-radius: 4px;">$1</span>');
+            }
+            
+            appCard.innerHTML = `
+                <div class="app-icon">
+                    <img src="${app.icon}" alt="${app.name}" onerror="this.src='https://img.icons8.com/ios7/1200/dots-loading--v2.jpg'">
+                </div>
+                <div class="app-info">
+                    <h3>${nameHTML}</h3>
+                    <div class="app-meta">
+                        <span>⬇️ ${app.downloads || 0}</span>
+                        <span>📦 ${app.size}</span>
+                        <span>📱 ${app.platform}</span>
+                    </div>
+                    <p class="app-description">${descriptionHTML}</p>
+                    <div class="app-footer">
+                        <span class="app-price ${priceClass}">${priceDisplay}</span>
+                        <a href="app.html?id=${app.id}" class="app-link">Подробнее</a>
+                    </div>
+                </div>
+            `;
+            
+            return appCard;
+        }
+
+        // Функция поиска
+        function performSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const searchClear = document.getElementById('searchClear');
+            const searchQuery = searchInput.value.trim().toLowerCase();
+            
+            // Показываем/скрываем кнопку очистки
+            searchClear.style.display = searchQuery ? 'block' : 'none';
+            
+            // Получаем секции
+            const newsSection = document.getElementById('newsSection');
+            const topAppsSection = document.getElementById('topAppsSection');
+            const newAppsSection = document.getElementById('newAppsSection');
+            const searchResultsSection = document.getElementById('searchResultsSection');
+            const searchResults = document.getElementById('search-results');
+            const searchStats = document.getElementById('searchStats');
+            const searchQueryDisplay = document.getElementById('searchQueryDisplay');
+            
+            if (!searchQuery) {
+                // Если поиск пустой - показываем все секции, скрываем результаты
+                newsSection.style.display = 'block';
+                topAppsSection.style.display = 'block';
+                newAppsSection.style.display = 'block';
+                searchResultsSection.style.display = 'none';
+                searchStats.innerHTML = '';
+                return;
+            }
+            
+            // Фильтруем приложения
+            const filteredApps = allApps.filter(app => {
+                const searchFields = [
+                    app.name,
+                    app.author,
+                    app.description,
+                    app.platform,
+                    app.version
+                ].map(field => field?.toLowerCase() || '');
+                
+                return searchFields.some(field => field.includes(searchQuery));
+            });
+            
+            // Обновляем статистику
+            searchStats.innerHTML = `Найдено <span class="search-highlight">${filteredApps.length}</span> приложений по запросу "<span class="search-highlight">${searchQuery}</span>"`;
+            searchQueryDisplay.textContent = `«${searchQuery}»`;
+            
+            // Скрываем обычные секции, показываем результаты поиска
+            newsSection.style.display = 'none';
+            topAppsSection.style.display = 'none';
+            newAppsSection.style.display = 'none';
+            searchResultsSection.style.display = 'block';
+            
+            // Очищаем и заполняем результаты
+            searchResults.innerHTML = '';
+            
+            if (filteredApps.length === 0) {
+                searchResults.innerHTML = `<div class="no-results">😕 По запросу "<span>${searchQuery}</span>" ничего не найдено</div>`;
+            } else {
+                filteredApps.forEach(app => {
+                    searchResults.appendChild(createAppCard(app, searchQuery));
+                });
+            }
+        }
+
+        // Очистка поиска
+        window.clearSearch = function() {
+            const searchInput = document.getElementById('searchInput');
+            searchInput.value = '';
+            document.getElementById('searchClear').style.display = 'none';
+            performSearch();
+        };
+
+        // Загрузка новостей из Firebase
+        function loadNews() {
+            const newsContainer = document.getElementById('news-container');
+            
+            database.ref('news').on('value', (snapshot) => {
+                const newsData = snapshot.val();
+                newsContainer.innerHTML = '';
+                
+                if (newsData) {
+                    // Преобразуем объект в массив и сортируем по дате (новые сверху)
+                    const newsArray = Object.values(newsData).sort((a, b) => {
+                        return new Date(b.date) - new Date(a.date);
+                    }).slice(0, 3); // Показываем только 3 последние новости
+                    
+                    newsArray.forEach(news => {
+                        newsContainer.appendChild(createNewsCard(news));
+                    });
+                } else {
+                    // Если новостей нет, создаем тестовые
+                    const defaultNews = [
+                        {
+                            title: 'Запуск CollapsStore',
+                            date: '18 февраля 2026',
+                            content: 'Добро пожаловать в CollapsStore! Наш магазин приложений открывает свои двери. Здесь вы найдете множество интересных приложений и игр.',
+                            emoji: '📰'
+                        },
+                        {
+                            title: 'Тестовое приложение доступно',
+                            date: '18 февраля 2026',
+                            content: 'Первое приложение "Test" уже доступно для скачивания. Это демонстрационная версия, чтобы показать возможности нашего магазина.',
+                            emoji: '🎮'
+                        },
+                        {
+                            title: 'Обновление дизайна',
+                            date: '17 февраля 2026',
+                            content: 'Мы обновили дизайн магазина в темно-красных тонах. Надеемся, вам понравится новый современный интерфейс.',
+                            emoji: '⚙️'
+                        }
+                    ];
+                    
+                    defaultNews.forEach((news, index) => {
+                        database.ref('news/' + index).set(news);
+                    });
+                }
+            });
+        }
+
+        // Загрузка приложений из Firebase
+        function loadApps() {
+            const topContainer = document.getElementById('top-apps');
+            const newContainer = document.getElementById('new-apps');
+            
+            database.ref('apps').on('value', (snapshot) => {
+                const appsData = snapshot.val();
+                allApps = [];
+                
+                // Преобразуем объект в массив
+                for (let id in appsData) {
+                    allApps.push({
+                        id: id,
+                        ...appsData[id]
+                    });
+                }
+                
+                // Проверяем, есть ли приложения
+                if (allApps.length === 0) {
+                    // Создаем тестовое приложение
+                    const testApp = {
+                        name: 'Test',
+                        icon: 'https://img.icons8.com/ios7/1200/dots-loading--v2.jpg',
+                        size: '67 мб',
+                        platform: 'Test platform',
+                        author: 'Max Store',
+                        description: 'Здравствуйте, это тестовое приложение в CollapsStore',
+                        price: 0,
+                        version: '1.0.0',
+                        downloads: 1234,
+                        isNew: true,
+                        isTop: true,
+                        downloadUrl: 'https://example.com/test-app.apk'
+                    };
+                    
+                    // Сохраняем в Firebase
+                    database.ref('apps/0').set(testApp);
+                    return;
+                }
+                
+                // Очищаем контейнеры
+                topContainer.innerHTML = '';
+                newContainer.innerHTML = '';
+                
+                // Топ дня (сортировка по загрузкам)
+                const topApps = [...allApps].sort((a, b) => (b.downloads || 0) - (a.downloads || 0)).slice(0, 6);
+                topApps.forEach(app => {
+                    topContainer.appendChild(createAppCard(app));
+                });
+                
+                // Новые игры (последние добавленные)
+                const newApps = [...allApps].reverse().slice(0, 6);
+                newApps.forEach(app => {
+                    newContainer.appendChild(createAppCard(app));
+                });
+            });
+        }
+
+        // Настройка поиска
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            
+            searchInput.addEventListener('input', function() {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(performSearch, 300); // Задержка 300мс для оптимизации
+            });
+            
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    clearTimeout(searchTimeout);
+                    performSearch();
+                }
+            });
+        }
+
+        // Загружаем новости и приложения при старте
+        loadNews();
+        loadApps();
+        setupSearch();
+    </script>
+</body>
+</html>

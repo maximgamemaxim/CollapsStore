@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollapsStore | Правовая информация</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1a0b0b;
+            color: #f0e6e6;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #2a1111;
+            padding: 1rem 0;
+            border-bottom: 3px solid #8b1e1e;
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #d32f2f;
+            text-shadow: 0 0 10px rgba(211, 47, 47, 0.5);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #ff6b6b;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #f0e6e6;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        nav a:hover {
+            color: #d32f2f;
+            background-color: rgba(211, 47, 47, 0.1);
+        }
+
+        nav a.active {
+            background-color: #8b1e1e;
+            color: white;
+        }
+
+        .legal-section {
+            background-color: #2a1111;
+            border-radius: 20px;
+            border: 1px solid #4a1e1e;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .legal-section h1 {
+            color: #d32f2f;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            border-left: 5px solid #8b1e1e;
+            padding-left: 15px;
+        }
+
+        .legal-section h2 {
+            color: #d32f2f;
+            font-size: 1.8rem;
+            margin: 30px 0 20px;
+        }
+
+        .legal-section h3 {
+            color: #ff6b6b;
+            font-size: 1.3rem;
+            margin: 25px 0 15px;
+        }
+
+        .legal-section p {
+            color: #c7b5b5;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .legal-section ul, .legal-section ol {
+            color: #c7b5b5;
+            margin: 15px 0 15px 30px;
+        }
+
+        .legal-section li {
+            margin-bottom: 10px;
+        }
+
+        .legal-section .highlight {
+            color: #d32f2f;
+            font-weight: bold;
+        }
+
+        .legal-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #8b1e1e, #d32f2f, #8b1e1e, transparent);
+            margin: 40px 0;
+        }
+
+        .last-updated {
+            color: #b35e5e;
+            font-style: italic;
+            text-align: right;
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background-color: #2a1111;
+            border-top: 3px solid #8b1e1e;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            color: #d32f2f;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #b35e5e;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #d32f2f;
+        }
+
+        .footer-section .telegram-link {
+            display: inline-block;
+            background-color: #2a5885;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .footer-section .telegram-link:hover {
+            background-color: #3e7ab3;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #b35e5e;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #4a1e1e;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">Collaps<span>Store</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="legal.html" class="active">Политика</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="legal-section">
+            <h1>Политика конфиденциальности</h1>
+            <p class="last-updated">Последнее обновление: 18 февраля 2026 года</p>
+
+            <h2>1. Введение</h2>
+            <p>Добро пожаловать в CollapsStore. Мы серьезно относимся к защите ваших персональных данных. В этой политике конфиденциальности объясняется, как мы собираем, используем, раскрываем и защищаем вашу информацию, когда вы пользуетесь нашим магазином приложений.</p>
+
+            <h2>2. Какую информацию мы собираем</h2>
+            <h3>2.1 Информация, которую вы предоставляете нам</h3>
+            <ul>
+                <li><span class="highlight">Данные аккаунта:</span> При регистрации мы можем собирать ваше имя, адрес электронной почты и другую контактную информацию.</li>
+                <li><span class="highlight">Платежная информация:</span> При покупке приложений мы собираем платежные данные, но они обрабатываются через защищенные платежные шлюзы.</li>
+                <li><span class="highlight">Отзывы и комментарии:</span> Если вы оставляете отзывы о приложениях, мы сохраняем эту информацию.</li>
+            </ul>
+
+            <h3>2.2 Информация, собираемая автоматически</h3>
+            <ul>
+                <li><span class="highlight">Данные об устройстве:</span> Тип устройства, операционная система, уникальные идентификаторы устройства.</li>
+                <li><span class="highlight">Данные об использовании:</span> Какие приложения вы скачиваете, как часто пользуетесь ими, время использования.</li>
+                <li><span class="highlight">Лог-данные:</span> IP-адрес, тип браузера, страницы, которые вы посетили, время и дата посещения.</li>
+            </ul>
+
+            <h2>3. Как мы используем вашу информацию</h2>
+            <ul>
+                <li>Для предоставления и улучшения наших услуг</li>
+                <li>Для обработки ваших транзакций</li>
+                <li>Для отправки уведомлений об обновлениях и новостях</li>
+                <li>Для анализа и улучшения работы магазина</li>
+                <li>Для защиты от мошенничества и обеспечения безопасности</li>
+            </ul>
+
+            <div class="legal-divider"></div>
+
+            <h1>Пользовательское соглашение</h1>
+
+            <h2>1. Термины и определения</h2>
+            <p><span class="highlight">CollapsStore</span> — онлайн-платформа для распространения приложений и игр.</p>
+            <p><span class="highlight">Пользователь</span> — любое лицо, использующее CollapsStore.</p>
+            <p><span class="highlight">Приложение</span> — программное обеспечение, доступное для скачивания через CollapsStore.</p>
+
+            <h2>2. Общие положения</h2>
+            <p>2.1. Используя CollapsStore, вы соглашаетесь с условиями настоящего соглашения.</p>
+            <p>2.2. Если вы не согласны с условиями, не используйте магазин.</p>
+            <p>2.3. Мы можем изменять соглашение без уведомления. Продолжение использования означает принятие изменений.</p>
+
+            <h2>3. Аккаунт пользователя</h2>
+            <p>3.1. Для некоторых функций может потребоваться регистрация.</p>
+            <p>3.2. Вы несете ответственность за сохранность данных аккаунта.</p>
+            <p>3.3. Запрещено передавать доступ к аккаунту третьим лицам.</p>
+
+            <div class="last-updated">
+                Соглашение действительно с 18 февраля 2026 года
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>CollapsStore</h4>
+                    <p>Ваш надежный магазин приложений в темно-красных тонах. Безопасно, удобно, стильно.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="legal.html">Политика конфиденциальности</a></li>
+                        <li><a href="legal.html">Пользовательское соглашение</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Выложить своё приложение</h4>
+                    <p>Что-бы выложить приложение, вступите в нашу группу:</p>
+                    <a href="https://t.me/CollapsStore" class="telegram-link" target="_blank">📱 Telegram: @CollapsStore</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 CollapsStore. Все права защищены. Темно-красная тема — наша любовь к стилю.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
